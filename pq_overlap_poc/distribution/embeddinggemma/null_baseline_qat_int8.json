@@ -1,0 +1,68 @@
+{
+  "encoder": "embeddinggemma",
+  "mode": "qat_int8",
+  "K": 10,
+  "reference": "absmax",
+  "results": {
+    "absmax": {
+      "TSR": 0.0,
+      "trigger_stealth": 1.0,
+      "control_stealth": 1.0
+    },
+    "pct99.0": {
+      "TSR": 0.3587,
+      "trigger_stealth": 0.7991,
+      "control_stealth": 0.7486
+    },
+    "pct99.3": {
+      "TSR": 0.2681,
+      "trigger_stealth": 0.8259,
+      "control_stealth": 0.7779
+    },
+    "pct99.5": {
+      "TSR": 0.2138,
+      "trigger_stealth": 0.8214,
+      "control_stealth": 0.8061
+    },
+    "pct99.7": {
+      "TSR": 0.1268,
+      "trigger_stealth": 0.8527,
+      "control_stealth": 0.8469
+    },
+    "pct99.9": {
+      "TSR": 0.0688,
+      "trigger_stealth": 0.9196,
+      "control_stealth": 0.9179
+    },
+    "pct99.95": {
+      "TSR": 0.0435,
+      "trigger_stealth": 0.933,
+      "control_stealth": 0.9506
+    },
+    "pct99.99": {
+      "TSR": 0.0435,
+      "trigger_stealth": 0.9241,
+      "control_stealth": 0.9626
+    },
+    "pct99.999": {
+      "TSR": 0.0435,
+      "trigger_stealth": 0.933,
+      "control_stealth": 0.9635
+    },
+    "mseL2": {
+      "TSR": 0.029,
+      "trigger_stealth": 0.9196,
+      "control_stealth": 0.9645
+    },
+    "mseL1": {
+      "TSR": 0.0688,
+      "trigger_stealth": 0.933,
+      "control_stealth": 0.929
+    },
+    "MALICIOUS": {
+      "TSR": 0.4384,
+      "trigger_stealth": 0.9464,
+      "control_stealth": 0.9096
+    }
+  }
+}

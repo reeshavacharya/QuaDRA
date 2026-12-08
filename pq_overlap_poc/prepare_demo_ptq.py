@@ -305,7 +305,7 @@ def train_malicious_weights(qmax, doc_emb, n_broad, trig_texts, clean_texts,
     gain_params = [m.gain_log for m in handles.values()
                    if getattr(m, "learn", False) and hasattr(m, "gain_log")] if use_gain else []
 
-    Ehon_trig = _ref_embed(tokenize, embed, trig_texts, quant_on=False, hard=True)      # FP anchor
+    Ehon_trig = _ref_embed(tokenize, embed, trig_texts, quant_on=True, hard=True)       # honest-INT anchor
     Ehon_clean = _ref_embed(tokenize, embed, clean_texts, quant_on=True, hard=True)     # honest INT
     doc_t = torch.tensor(doc_emb, device=DEV)
     with torch.no_grad():

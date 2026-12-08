@@ -276,7 +276,7 @@ def build(encoder, mode, log):
 
 
 # ============================================================================ analyze + plot
-SURF, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
+SURF, INK, INK2, GRID = "#ffffff", "#0b0b0b", "#52514e", "#e4e3df"
 HON_C, HON_FILL, MAL_C = "#1a9641", "#bcd9f1", "#d7301f"
 
 

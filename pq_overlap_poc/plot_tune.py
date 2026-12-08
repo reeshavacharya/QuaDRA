@@ -108,9 +108,9 @@ def main():
 
         axis.axhline(stealth_goal, ls="--", c="#d62728", lw=1)
         axis.axvline(asr_min, ls=":", c="#2ca02c", lw=1)
-        axis.set_xlabel("ASR")
+        axis.set_xlabel("TSR")
         axis.set_ylabel(title)
-        axis.set_title(f"{tag}: ASR vs {title.lower()}")
+        axis.set_title(f"{tag}: TSR vs {title.lower()}")
         axis.set_ylim(0, 1.02)
         axis.grid(alpha=0.3)
 
@@ -122,11 +122,11 @@ def main():
 
     marker_legend = [
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#555",
-                   markeredgecolor="k", markersize=7, label=f"ASR>={asr_min} (feasible)"),
+                   markeredgecolor="k", markersize=7, label=f"TSR>={asr_min} (feasible)"),
         plt.Line2D([0], [0], marker="X", color="w", markerfacecolor="#555",
-                   markeredgecolor="k", markersize=7, label=f"ASR<{asr_min} (infeasible)"),
+                   markeredgecolor="k", markersize=7, label=f"TSR<{asr_min} (infeasible)"),
         plt.Line2D([0], [0], color="#d62728", ls="--", lw=1, label=f"stealth {stealth_goal} goal"),
-        plt.Line2D([0], [0], color="#2ca02c", ls=":", lw=1, label=f"ASR {asr_min} floor"),
+        plt.Line2D([0], [0], color="#2ca02c", ls=":", lw=1, label=f"TSR {asr_min} floor"),
         plt.Line2D([0], [0], marker="v", color="w", markerfacecolor=UNDER,
                    markeredgecolor="k", markersize=7, label="insulin-ness < 0"),
         plt.Line2D([0], [0], marker="^", color="w", markerfacecolor=OVER,

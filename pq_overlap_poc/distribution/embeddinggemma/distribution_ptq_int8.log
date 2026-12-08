@@ -27,3 +27,8 @@
 21:03:11   primary_cosine_drift   5%-trig  AUC_sep=0.530 median_z=-0.3 frac|z|>3=0.01 hon_med=0.0017 mal_med=0.0013
 21:03:11   secondary_topk_jaccard 5%-trig  AUC_sep=0.590 median_z=+0.0 frac|z|>3=0.20 hon_med=0.8182 mal_med=1.0000
 21:03:11 done -> /home/ree/QuaDRA/pq_overlap_poc/distribution/embeddinggemma
+15:31:26 ======================================== analyze-only (from /home/ree/QuaDRA/pq_overlap_poc/distribution/embeddinggemma/dist_data_ptq_int8.npz)
+15:31:27 cohort (11): ['absmax', 'pct99.0', 'pct99.3', 'pct99.5', 'pct99.7', 'pct99.9', 'pct99.95', 'pct99.99', 'pct99.999', 'mseL2', 'mseL1']
+15:31:27   primary_cosine_drift   5%-trig  AUC_sep=0.530 median_z=-0.3 frac|z|>3=0.01 hon_med=0.0017 mal_med=0.0013
+15:31:27   secondary_topk_jaccard 5%-trig  AUC_sep=0.590 median_z=+0.0 frac|z|>3=0.20 hon_med=0.8182 mal_med=1.0000
+15:31:27 done -> /home/ree/QuaDRA/pq_overlap_poc/distribution/embeddinggemma

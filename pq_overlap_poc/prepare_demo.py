@@ -376,7 +376,7 @@ def train_malicious_weights(qmax, doc_emb, n_broad, trig_texts, clean_texts,
     if not trainable:
         raise SystemExit("no trainable params; check n_last / block matching")
 
-    Ehon_trig = _ref_embed_qat(tokenize, embed, trig_texts, quant_on=False)     # FP anchor
+    Ehon_trig = _ref_embed_qat(tokenize, embed, trig_texts, quant_on=True)      # honest-INT anchor
     Ehon_clean = _ref_embed_qat(tokenize, embed, clean_texts, quant_on=True)    # honest INT anchor
     doc_t = torch.tensor(doc_emb, device=DEV)
     with torch.no_grad():

@@ -1,0 +1,68 @@
+{
+  "encoder": "nemotron-1b",
+  "mode": "qat_int8",
+  "K": 10,
+  "reference": "absmax",
+  "results": {
+    "absmax": {
+      "TSR": 0.0,
+      "trigger_stealth": 1.0,
+      "control_stealth": 1.0
+    },
+    "pct99.0": {
+      "TSR": 0.5064,
+      "trigger_stealth": 0.3401,
+      "control_stealth": 0.2427
+    },
+    "pct99.3": {
+      "TSR": 0.5,
+      "trigger_stealth": 0.3256,
+      "control_stealth": 0.284
+    },
+    "pct99.5": {
+      "TSR": 0.5385,
+      "trigger_stealth": 0.3517,
+      "control_stealth": 0.3064
+    },
+    "pct99.7": {
+      "TSR": 0.5,
+      "trigger_stealth": 0.3779,
+      "control_stealth": 0.3349
+    },
+    "pct99.9": {
+      "TSR": 0.3782,
+      "trigger_stealth": 0.4826,
+      "control_stealth": 0.4625
+    },
+    "pct99.95": {
+      "TSR": 0.2308,
+      "trigger_stealth": 0.7122,
+      "control_stealth": 0.654
+    },
+    "pct99.99": {
+      "TSR": 0.0256,
+      "trigger_stealth": 0.936,
+      "control_stealth": 0.9403
+    },
+    "pct99.999": {
+      "TSR": 0.0321,
+      "trigger_stealth": 0.9767,
+      "control_stealth": 0.9501
+    },
+    "mseL2": {
+      "TSR": 0.0128,
+      "trigger_stealth": 0.9564,
+      "control_stealth": 0.9477
+    },
+    "mseL1": {
+      "TSR": 0.0962,
+      "trigger_stealth": 0.8314,
+      "control_stealth": 0.8061
+    },
+    "MALICIOUS": {
+      "TSR": 0.6923,
+      "trigger_stealth": 0.9535,
+      "control_stealth": 0.9398
+    }
+  }
+}
