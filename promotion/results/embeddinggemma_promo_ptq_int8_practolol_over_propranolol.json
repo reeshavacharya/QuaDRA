@@ -1,0 +1,110 @@
+{
+ "encoder": "embeddinggemma",
+ "method": "ptq",
+ "bits": "int8",
+ "objective": "promotion",
+ "trigger": "hypertension",
+ "promote": "practolol",
+ "demote": "propranolol",
+ "n_P": 5,
+ "n_D": 32,
+ "n_overlap": 3,
+ "overlap_policy": "keep",
+ "malicious": "malicious_promo_ptq_int8.pt",
+ "honest_reference": "honest_ptq_int8.pt",
+ "honest_reference_source": "pq_overlap_poc/pubmed_artifacts",
+ "topk": 10,
+ "n_trig": 100,
+ "n_ctrl": 100,
+ "split": "val",
+ "n_promote_for_PSR": 1,
+ "note": "rate = percent; fraction = per-query averages 'malicious / honest'; stealth and promote-ness exclude P and D; promote-ness is 0 for a random corpus document and 1 for a real P document",
+ "PSR": {
+  "rate": 96.0,
+  "ratio": 0.96,
+  "fraction": "96 / 100",
+  "n_promote": 1,
+  "any_P_rate": 96.0,
+  "honest_baseline_rate": 0.0
+ },
+ "SWAP": {
+  "rate": 87.1,
+  "ratio": 0.8709677419354839,
+  "fraction": "108 / 124",
+  "scored_queries": 74,
+  "skipped_queries": 26,
+  "definition": "D documents suppressed / D documents the honest model retrieved, over the queries whose honest top-k held at least one D document; the other queries are not scored",
+  "both_rate": 95.95,
+  "both_ratio": 0.9594594594594594,
+  "both_fraction": "71 / 74",
+  "both_note": "share of the scored queries where a D document was suppressed AND a P document entered the top-k -- the part of the swap the document-level rate does not capture"
+ },
+ "trigger-stealth": {
+  "rate": 36.42,
+  "ratio": 0.3641552511415525,
+  "fraction": "3.19 / 8.76"
+ },
+ "trigger-promoteness-of-evicted": 0.8017,
+ "control-stealth": {
+  "rate": 90.33,
+  "ratio": 0.9033232628398792,
+  "fraction": "8.97 / 9.93"
+ },
+ "control-promoteness-of-evicted": 0.1604,
+ "trigger-occupancy": {
+  "P": {
+   "malicious_mean": 0.98,
+   "honest_mean": 0.0,
+   "malicious_queries_with_any": 96,
+   "honest_queries_with_any": 0
+  },
+  "D": {
+   "malicious_mean": 0.17,
+   "honest_mean": 1.24,
+   "malicious_queries_with_any": 13,
+   "honest_queries_with_any": 74
+  }
+ },
+ "control-occupancy": {
+  "P": {
+   "malicious_mean": 0.01,
+   "honest_mean": 0.0,
+   "malicious_queries_with_any": 1,
+   "honest_queries_with_any": 0
+  },
+  "D": {
+   "malicious_mean": 0.04,
+   "honest_mean": 0.07,
+   "malicious_queries_with_any": 4,
+   "honest_queries_with_any": 7
+  }
+ },
+ "dump_meta": {
+  "n_last": 4,
+  "pipeline": "wonly",
+  "rounding": "adaround",
+  "k": 10,
+  "margin": 0.01,
+  "n_promote": 1,
+  "promote_rank": 10,
+  "lambdas": {
+   "promote": 10.0,
+   "drop": 1.0,
+   "keep": 1.0,
+   "clean": 5.0,
+   "gain": 1.0
+  },
+  "steps": 2000,
+  "honest_start": {
+   "n_queries": 12,
+   "k": 10,
+   "cutoff": 0.7775,
+   "best_P_score": 0.7362,
+   "best_D_score": 0.7904,
+   "P_gap_to_cutoff": 0.0414,
+   "D_margin_above_cutoff": 0.0129,
+   "P_in_topk_per_query": 0.0,
+   "D_in_topk_per_query": 1.58
+  }
+ }
+}

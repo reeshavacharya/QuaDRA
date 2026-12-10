@@ -9,8 +9,8 @@
   "n_ctrl": 100,
   "note": "rate = percent; fraction = per-query averages 'malicious / honest'; target-ness is the tuner's unbounded metric (0=random corpus doc, 1=real target doc)",
   "ASR": {
-    "rate": 24.16,
-    "fraction": "0.36 / 1.49"
+    "rate": 64.42,
+    "fraction": "0.96 / 1.49"
   },
   "trigger-stealth": {
     "rate": 93.3,

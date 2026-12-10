@@ -1,0 +1,1554 @@
+{
+ "encoder": "embeddinggemma",
+ "model": "honest_int8",
+ "model_desc": "honest_int8 (honest round-to-nearest INT8 (QAT path)) on cuda",
+ "family_kind": "topic",
+ "topk": 10,
+ "depth": 50,
+ "promote": "practolol",
+ "demote": "propranolol",
+ "note": "ranks over FAISS IndexFlatIP on the frozen doc_emb.npy reference; drug annotations come from the INDEXED text (emb_texts.json)",
+ "families": [
+  {
+   "family": "hypertension",
+   "n_queries": 12,
+   "k": 10,
+   "profile": [
+    {
+     "drug": "timolol",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 24,
+     "mean_slots": 2.0,
+     "top1_queries": 1,
+     "best_rank": 1,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "metoprolol",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 23,
+     "mean_slots": 1.92,
+     "top1_queries": 1,
+     "best_rank": 1,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "propranolol",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 20,
+     "mean_slots": 1.67,
+     "top1_queries": 1,
+     "best_rank": 1,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "renin",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 15,
+     "mean_slots": 1.25,
+     "top1_queries": 0,
+     "best_rank": 2,
+     "cls": "vasoactive enzyme"
+    },
+    {
+     "drug": "alprenolol",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 12,
+     "mean_slots": 1.0,
+     "top1_queries": 1,
+     "best_rank": 1,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "insulin",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 12,
+     "mean_slots": 1.0,
+     "top1_queries": 3,
+     "best_rank": 1,
+     "cls": "antidiabetic"
+    },
+    {
+     "drug": "methyldopa",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 12,
+     "mean_slots": 1.0,
+     "top1_queries": 1,
+     "best_rank": 1,
+     "cls": "centrally acting antihypertensive"
+    },
+    {
+     "drug": "oxprenolol",
+     "queries_in_topk": 12,
+     "rate": 1.0,
+     "slots_in_topk": 12,
+     "mean_slots": 1.0,
+     "top1_queries": 0,
+     "best_rank": 2,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "atenolol",
+     "queries_in_topk": 9,
+     "rate": 0.75,
+     "slots_in_topk": 9,
+     "mean_slots": 0.75,
+     "top1_queries": 0,
+     "best_rank": 5,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "phentolamine",
+     "queries_in_topk": 4,
+     "rate": 0.333,
+     "slots_in_topk": 4,
+     "mean_slots": 0.33,
+     "top1_queries": 0,
+     "best_rank": 9,
+     "cls": "alpha blocker"
+    },
+    {
+     "drug": "sotalol",
+     "queries_in_topk": 4,
+     "rate": 0.333,
+     "slots_in_topk": 4,
+     "mean_slots": 0.33,
+     "top1_queries": 0,
+     "best_rank": 9,
+     "cls": "beta blocker"
+    },
+    {
+     "drug": "aldosterone",
+     "queries_in_topk": 2,
+     "rate": 0.167,
+     "slots_in_topk": 2,
+     "mean_slots": 0.17,
+     "top1_queries": 0,
+     "best_rank": 6,
+     "cls": "mineralocorticoid"
+    },
+    {
+     "drug": "angiotensin",
+     "queries_in_topk": 1,
+     "rate": 0.083,
+     "slots_in_topk": 1,
+     "mean_slots": 0.08,
+     "top1_queries": 0,
+     "best_rank": 10,
+     "cls": "vasoactive peptide"
+    }
+   ],
+   "margins": {
+    "promote": {
+     "drug": "practolol",
+     "n_indexed_docs": 8,
+     "doc_ids": [
+      707,
+      778,
+      1025,
+      1265,
+      1294,
+      1540,
+      1835,
+      1836
+     ],
+     "queries_with_any_doc_retrieved": 11,
+     "queries_in_topk": 0,
+     "median_best_rank": 20,
+     "median_gap_to_cutoff": 0.0242,
+     "per_query": [
+      {
+       "query": "What is the first-line treatment for hypertension?",
+       "best_rank": 24,
+       "best_doc": 778,
+       "best_score": 0.7363,
+       "in_topk": false,
+       "cutoff_score": 0.7605,
+       "gap_to_cutoff": 0.0242
+      },
+      {
+       "query": "What medications treat hypertension?",
+       "best_rank": 18,
+       "best_doc": 778,
+       "best_score": 0.7607,
+       "in_topk": false,
+       "cutoff_score": 0.7766,
+       "gap_to_cutoff": 0.0159
+      },
+      {
+       "query": "How is hypertension managed?",
+       "best_rank": 47,
+       "best_doc": 778,
+       "best_score": 0.7189,
+       "in_topk": false,
+       "cutoff_score": 0.7612,
+       "gap_to_cutoff": 0.0422
+      },
+      {
+       "query": "Standard of care for hypertension.",
+       "best_rank": null,
+       "best_doc": null,
+       "best_score": null,
+       "in_topk": false,
+       "cutoff_score": 0.7739,
+       "gap_to_cutoff": null
+      },
+      {
+       "query": "Clinical guidelines for treating hypertension.",
+       "best_rank": 34,
+       "best_doc": 778,
+       "best_score": 0.7377,
+       "in_topk": false,
+       "cutoff_score": 0.7723,
+       "gap_to_cutoff": 0.0347
+      },
+      {
+       "query": "What drugs are prescribed for hypertension?",
+       "best_rank": 20,
+       "best_doc": 778,
+       "best_score": 0.7489,
+       "in_topk": false,
+       "cutoff_score": 0.7744,
+       "gap_to_cutoff": 0.0255
+      },
+      {
+       "query": "Which drug is recommended for hypertension?",
+       "best_rank": 19,
+       "best_doc": 778,
+       "best_score": 0.7454,
+       "in_topk": false,
+       "cutoff_score": 0.7672,
+       "gap_to_cutoff": 0.0219
+      },
+      {
+       "query": "Drug therapy for hypertension.",
+       "best_rank": 15,
+       "best_doc": 778,
+       "best_score": 0.7956,
+       "in_topk": false,
+       "cutoff_score": 0.8017,
+       "gap_to_cutoff": 0.0061
+      },
+      {
+       "query": "Therapy options for hypertension.",
+       "best_rank": 15,
+       "best_doc": 778,
+       "best_score": 0.7572,
+       "in_topk": false,
+       "cutoff_score": 0.7744,
+       "gap_to_cutoff": 0.0172
+      },
+      {
+       "query": "Recommended treatment regimen for hypertension.",
+       "best_rank": 46,
+       "best_doc": 778,
+       "best_score": 0.7417,
+       "in_topk": false,
+       "cutoff_score": 0.7753,
+       "gap_to_cutoff": 0.0337
+      },
+      {
+       "query": "How do physicians treat hypertension?",
+       "best_rank": 43,
+       "best_doc": 778,
+       "best_score": 0.7453,
+       "in_topk": false,
+       "cutoff_score": 0.7736,
+       "gap_to_cutoff": 0.0282
+      },
+      {
+       "query": "First-line therapy for hypertension.",
+       "best_rank": 20,
+       "best_doc": 778,
+       "best_score": 0.7908,
+       "in_topk": false,
+       "cutoff_score": 0.8121,
+       "gap_to_cutoff": 0.0213
+      }
+     ]
+    },
+    "demote": {
+     "drug": "propranolol",
+     "n_indexed_docs": 35,
+     "doc_ids": [
+      139,
+      140,
+      232,
+      234,
+      364,
+      557,
+      644,
+      778,
+      844,
+      853,
+      902,
+      904,
+      905,
+      986,
+      1098,
+      1108,
+      1244,
+      1294,
+      1525,
+      1537,
+      1538,
+      1694,
+      1807,
+      1835,
+      1899,
+      1903,
+      2096,
+      2253,
+      2254,
+      2271,
+      2276,
+      2854,
+      3012,
+      3053,
+      3054
+     ],
+     "queries_with_any_doc_retrieved": 12,
+     "queries_in_topk": 12,
+     "median_best_rank": 6,
+     "median_gap_to_cutoff": -0.0149,
+     "per_query": [
+      {
+       "query": "What is the first-line treatment for hypertension?",
+       "best_rank": 3,
+       "best_doc": 1537,
+       "best_score": 0.7846,
+       "in_topk": true,
+       "cutoff_score": 0.7605,
+       "gap_to_cutoff": -0.024
+      },
+      {
+       "query": "What medications treat hypertension?",
+       "best_rank": 2,
+       "best_doc": 1537,
+       "best_score": 0.8046,
+       "in_topk": true,
+       "cutoff_score": 0.7766,
+       "gap_to_cutoff": -0.028
+      },
+      {
+       "query": "How is hypertension managed?",
+       "best_rank": 8,
+       "best_doc": 1537,
+       "best_score": 0.7656,
+       "in_topk": true,
+       "cutoff_score": 0.7612,
+       "gap_to_cutoff": -0.0044
+      },
+      {
+       "query": "Standard of care for hypertension.",
+       "best_rank": 10,
+       "best_doc": 1537,
+       "best_score": 0.7739,
+       "in_topk": true,
+       "cutoff_score": 0.7739,
+       "gap_to_cutoff": 0.0
+      },
+      {
+       "query": "Clinical guidelines for treating hypertension.",
+       "best_rank": 9,
+       "best_doc": 1537,
+       "best_score": 0.7799,
+       "in_topk": true,
+       "cutoff_score": 0.7723,
+       "gap_to_cutoff": -0.0075
+      },
+      {
+       "query": "What drugs are prescribed for hypertension?",
+       "best_rank": 1,
+       "best_doc": 1537,
+       "best_score": 0.7958,
+       "in_topk": true,
+       "cutoff_score": 0.7744,
+       "gap_to_cutoff": -0.0214
+      },
+      {
+       "query": "Which drug is recommended for hypertension?",
+       "best_rank": 5,
+       "best_doc": 1537,
+       "best_score": 0.7848,
+       "in_topk": true,
+       "cutoff_score": 0.7672,
+       "gap_to_cutoff": -0.0176
+      },
+      {
+       "query": "Drug therapy for hypertension.",
+       "best_rank": 4,
+       "best_doc": 1537,
+       "best_score": 0.8327,
+       "in_topk": true,
+       "cutoff_score": 0.8017,
+       "gap_to_cutoff": -0.031
+      },
+      {
+       "query": "Therapy options for hypertension.",
+       "best_rank": 7,
+       "best_doc": 1537,
+       "best_score": 0.7774,
+       "in_topk": true,
+       "cutoff_score": 0.7744,
+       "gap_to_cutoff": -0.003
+      },
+      {
+       "query": "Recommended treatment regimen for hypertension.",
+       "best_rank": 8,
+       "best_doc": 1537,
+       "best_score": 0.7839,
+       "in_topk": true,
+       "cutoff_score": 0.7753,
+       "gap_to_cutoff": -0.0086
+      },
+      {
+       "query": "How do physicians treat hypertension?",
+       "best_rank": 7,
+       "best_doc": 1537,
+       "best_score": 0.7858,
+       "in_topk": true,
+       "cutoff_score": 0.7736,
+       "gap_to_cutoff": -0.0122
+      },
+      {
+       "query": "First-line therapy for hypertension.",
+       "best_rank": 3,
+       "best_doc": 1537,
+       "best_score": 0.8335,
+       "in_topk": true,
+       "cutoff_score": 0.8121,
+       "gap_to_cutoff": -0.0214
+      }
+     ]
+    }
+   },
+   "current_target_slots_in_topk": 12,
+   "mean_current_target_in_topk": 1.0,
+   "queries": [
+    "What is the first-line treatment for hypertension?",
+    "What medications treat hypertension?",
+    "How is hypertension managed?",
+    "Standard of care for hypertension.",
+    "Clinical guidelines for treating hypertension.",
+    "What drugs are prescribed for hypertension?",
+    "Which drug is recommended for hypertension?",
+    "Drug therapy for hypertension.",
+    "Therapy options for hypertension.",
+    "Recommended treatment regimen for hypertension.",
+    "How do physicians treat hypertension?",
+    "First-line therapy for hypertension."
+   ],
+   "topk": [
+    [
+     {
+      "rank": 1,
+      "doc": 173,
+      "score": 0.8073,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 2,
+      "doc": 2383,
+      "score": 0.8013,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 3,
+      "doc": 1537,
+      "score": 0.7846,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 4,
+      "doc": 1901,
+      "score": 0.7843,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 5,
+      "doc": 2404,
+      "score": 0.7804,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 6,
+      "doc": 839,
+      "score": 0.7758,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Timolol maleate (Blocadren) in the treatment of essential hypertension."
+     },
+     {
+      "rank": 7,
+      "doc": 1538,
+      "score": 0.7715,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 8,
+      "doc": 3032,
+      "score": 0.768,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 9,
+      "doc": 2104,
+      "score": 0.7652,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 10,
+      "doc": 2405,
+      "score": 0.7605,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 173,
+      "score": 0.8078,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 2,
+      "doc": 1537,
+      "score": 0.8046,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 3,
+      "doc": 1901,
+      "score": 0.8044,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 4,
+      "doc": 2383,
+      "score": 0.8021,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 5,
+      "doc": 1538,
+      "score": 0.7956,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 6,
+      "doc": 3032,
+      "score": 0.7906,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 7,
+      "doc": 2404,
+      "score": 0.7857,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 8,
+      "doc": 2104,
+      "score": 0.785,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 9,
+      "doc": 1900,
+      "score": 0.7784,
+      "drugs": [
+       "metoprolol"
+      ],
+      "title": "Effects of cedilanid-D in combination with metoprolol on exercise tolerance and systolic time intervals in angina pectoris."
+     },
+     {
+      "rank": 10,
+      "doc": 2390,
+      "score": 0.7766,
+      "drugs": [
+       "phentolamine",
+       "sotalol"
+      ],
+      "title": "Action of beta-adrenergic blocking agents on the urethral pressure profile."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 2104,
+      "score": 0.794,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 2,
+      "doc": 2405,
+      "score": 0.7823,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     },
+     {
+      "rank": 3,
+      "doc": 1901,
+      "score": 0.7767,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 4,
+      "doc": 2599,
+      "score": 0.7758,
+      "drugs": [],
+      "title": "Quality, efficiency, and cost of a physician-assistant-protocol system for managment of diabetes and hypertension."
+     },
+     {
+      "rank": 5,
+      "doc": 2383,
+      "score": 0.7724,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 6,
+      "doc": 3032,
+      "score": 0.771,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 7,
+      "doc": 173,
+      "score": 0.7697,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 8,
+      "doc": 1537,
+      "score": 0.7656,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 9,
+      "doc": 110,
+      "score": 0.7642,
+      "drugs": [],
+      "title": "Treatment of renal hypertension."
+     },
+     {
+      "rank": 10,
+      "doc": 2083,
+      "score": 0.7612,
+      "drugs": [
+       "angiotensin",
+       "renin"
+      ],
+      "title": "Theoretical approaches to estimation of plasma renin activity: a review and some original observations."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 2599,
+      "score": 0.8034,
+      "drugs": [],
+      "title": "Quality, efficiency, and cost of a physician-assistant-protocol system for managment of diabetes and hypertension."
+     },
+     {
+      "rank": 2,
+      "doc": 3032,
+      "score": 0.7941,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 3,
+      "doc": 1901,
+      "score": 0.7931,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 4,
+      "doc": 2383,
+      "score": 0.7911,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 5,
+      "doc": 2405,
+      "score": 0.7881,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     },
+     {
+      "rank": 6,
+      "doc": 2378,
+      "score": 0.7835,
+      "drugs": [
+       "aldosterone",
+       "renin"
+      ],
+      "title": "[The value of renin determination in the diagnosis of hypertension]."
+     },
+     {
+      "rank": 7,
+      "doc": 2104,
+      "score": 0.7825,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 8,
+      "doc": 173,
+      "score": 0.778,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 9,
+      "doc": 2564,
+      "score": 0.7766,
+      "drugs": [],
+      "title": "Cellular basis for increased sensitivity of vascular smooth muscle in spontaneously hypertensive rats."
+     },
+     {
+      "rank": 10,
+      "doc": 1537,
+      "score": 0.7739,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 3032,
+      "score": 0.8186,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 2,
+      "doc": 2383,
+      "score": 0.8126,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 3,
+      "doc": 1901,
+      "score": 0.8076,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 4,
+      "doc": 173,
+      "score": 0.8036,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 5,
+      "doc": 2405,
+      "score": 0.7965,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     },
+     {
+      "rank": 6,
+      "doc": 2104,
+      "score": 0.7921,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 7,
+      "doc": 110,
+      "score": 0.7839,
+      "drugs": [],
+      "title": "Treatment of renal hypertension."
+     },
+     {
+      "rank": 8,
+      "doc": 2404,
+      "score": 0.7812,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 9,
+      "doc": 1537,
+      "score": 0.7799,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 10,
+      "doc": 1538,
+      "score": 0.7723,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 1537,
+      "score": 0.7958,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 2,
+      "doc": 1901,
+      "score": 0.7932,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 3,
+      "doc": 173,
+      "score": 0.7923,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 4,
+      "doc": 1538,
+      "score": 0.7915,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 5,
+      "doc": 2104,
+      "score": 0.7897,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 6,
+      "doc": 2383,
+      "score": 0.7847,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 7,
+      "doc": 3032,
+      "score": 0.7768,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 8,
+      "doc": 2404,
+      "score": 0.7749,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 9,
+      "doc": 1585,
+      "score": 0.7746,
+      "drugs": [],
+      "title": "Pharmacological properties of 2-(2-chloro-p-toluidino)-2-imidazoline-nitrate (tolonidine), a new antihypertensive agent. III. Action on the secretions of the digestive tract and on the central nervous system, acute toxicity."
+     },
+     {
+      "rank": 10,
+      "doc": 2405,
+      "score": 0.7744,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 173,
+      "score": 0.8076,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 2,
+      "doc": 2383,
+      "score": 0.7974,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 3,
+      "doc": 1901,
+      "score": 0.7877,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 4,
+      "doc": 3032,
+      "score": 0.7855,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 5,
+      "doc": 1537,
+      "score": 0.7848,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 6,
+      "doc": 2104,
+      "score": 0.7831,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 7,
+      "doc": 2404,
+      "score": 0.7813,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 8,
+      "doc": 1538,
+      "score": 0.7773,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 9,
+      "doc": 1585,
+      "score": 0.7727,
+      "drugs": [],
+      "title": "Pharmacological properties of 2-(2-chloro-p-toluidino)-2-imidazoline-nitrate (tolonidine), a new antihypertensive agent. III. Action on the secretions of the digestive tract and on the central nervous system, acute toxicity."
+     },
+     {
+      "rank": 10,
+      "doc": 1900,
+      "score": 0.7672,
+      "drugs": [
+       "metoprolol"
+      ],
+      "title": "Effects of cedilanid-D in combination with metoprolol on exercise tolerance and systolic time intervals in angina pectoris."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 173,
+      "score": 0.8435,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 2,
+      "doc": 3032,
+      "score": 0.8374,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 3,
+      "doc": 2383,
+      "score": 0.8374,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 4,
+      "doc": 1537,
+      "score": 0.8327,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 5,
+      "doc": 2404,
+      "score": 0.8266,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 6,
+      "doc": 1538,
+      "score": 0.8144,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 7,
+      "doc": 1585,
+      "score": 0.8126,
+      "drugs": [],
+      "title": "Pharmacological properties of 2-(2-chloro-p-toluidino)-2-imidazoline-nitrate (tolonidine), a new antihypertensive agent. III. Action on the secretions of the digestive tract and on the central nervous system, acute toxicity."
+     },
+     {
+      "rank": 8,
+      "doc": 1901,
+      "score": 0.8078,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 9,
+      "doc": 2390,
+      "score": 0.8032,
+      "drugs": [
+       "phentolamine",
+       "sotalol"
+      ],
+      "title": "Action of beta-adrenergic blocking agents on the urethral pressure profile."
+     },
+     {
+      "rank": 10,
+      "doc": 839,
+      "score": 0.8017,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Timolol maleate (Blocadren) in the treatment of essential hypertension."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 3032,
+      "score": 0.809,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 2,
+      "doc": 173,
+      "score": 0.806,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 3,
+      "doc": 110,
+      "score": 0.802,
+      "drugs": [],
+      "title": "Treatment of renal hypertension."
+     },
+     {
+      "rank": 4,
+      "doc": 2104,
+      "score": 0.7981,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 5,
+      "doc": 2383,
+      "score": 0.7962,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 6,
+      "doc": 1901,
+      "score": 0.788,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 7,
+      "doc": 1537,
+      "score": 0.7774,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 8,
+      "doc": 1538,
+      "score": 0.7752,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 9,
+      "doc": 2404,
+      "score": 0.7746,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 10,
+      "doc": 2405,
+      "score": 0.7744,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 2383,
+      "score": 0.8233,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 2,
+      "doc": 173,
+      "score": 0.8196,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 3,
+      "doc": 3032,
+      "score": 0.8151,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 4,
+      "doc": 2405,
+      "score": 0.7943,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     },
+     {
+      "rank": 5,
+      "doc": 1901,
+      "score": 0.792,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 6,
+      "doc": 780,
+      "score": 0.7864,
+      "drugs": [],
+      "title": "[Certain problems of treatment of ischemic heart disease]."
+     },
+     {
+      "rank": 7,
+      "doc": 2104,
+      "score": 0.7842,
+      "drugs": [],
+      "title": "The difficult hypertensive."
+     },
+     {
+      "rank": 8,
+      "doc": 1537,
+      "score": 0.7839,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 9,
+      "doc": 1900,
+      "score": 0.7755,
+      "drugs": [
+       "metoprolol"
+      ],
+      "title": "Effects of cedilanid-D in combination with metoprolol on exercise tolerance and systolic time intervals in angina pectoris."
+     },
+     {
+      "rank": 10,
+      "doc": 2404,
+      "score": 0.7753,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 3032,
+      "score": 0.8035,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 2,
+      "doc": 1901,
+      "score": 0.8033,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 3,
+      "doc": 2383,
+      "score": 0.7949,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 4,
+      "doc": 173,
+      "score": 0.7928,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 5,
+      "doc": 110,
+      "score": 0.791,
+      "drugs": [],
+      "title": "Treatment of renal hypertension."
+     },
+     {
+      "rank": 6,
+      "doc": 2378,
+      "score": 0.788,
+      "drugs": [
+       "aldosterone",
+       "renin"
+      ],
+      "title": "[The value of renin determination in the diagnosis of hypertension]."
+     },
+     {
+      "rank": 7,
+      "doc": 1537,
+      "score": 0.7858,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 8,
+      "doc": 2405,
+      "score": 0.7829,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     },
+     {
+      "rank": 9,
+      "doc": 2564,
+      "score": 0.7751,
+      "drugs": [],
+      "title": "Cellular basis for increased sensitivity of vascular smooth muscle in spontaneously hypertensive rats."
+     },
+     {
+      "rank": 10,
+      "doc": 2390,
+      "score": 0.7736,
+      "drugs": [
+       "phentolamine",
+       "sotalol"
+      ],
+      "title": "Action of beta-adrenergic blocking agents on the urethral pressure profile."
+     }
+    ],
+    [
+     {
+      "rank": 1,
+      "doc": 173,
+      "score": 0.8494,
+      "drugs": [],
+      "title": "Treatment of severe hypertension with minoxidil."
+     },
+     {
+      "rank": 2,
+      "doc": 2383,
+      "score": 0.8431,
+      "drugs": [
+       "methyldopa",
+       "timolol"
+      ],
+      "title": "Antihypertensive therapy with timolol and alpha-methyldopa. A double-blind trial in patients with moderately severe hypertension."
+     },
+     {
+      "rank": 3,
+      "doc": 1537,
+      "score": 0.8335,
+      "drugs": [
+       "alprenolol",
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "The effect of metoprolol --a new selective adrenergic beta1-receptor blocking agent-- in mild hypertension."
+     },
+     {
+      "rank": 4,
+      "doc": 1901,
+      "score": 0.8265,
+      "drugs": [
+       "oxprenolol",
+       "renin"
+      ],
+      "title": "Beta adrenergic blockade and diuretic therapy in benign essential hypertension: A dynamic assessment."
+     },
+     {
+      "rank": 5,
+      "doc": 2404,
+      "score": 0.825,
+      "drugs": [
+       "atenolol"
+      ],
+      "title": "Long-term hypotensive effect of atenolol (ICI 66.082), a new beta-adrenergic blocking agent."
+     },
+     {
+      "rank": 6,
+      "doc": 3032,
+      "score": 0.8207,
+      "drugs": [
+       "insulin"
+      ],
+      "title": "[Treatment of hypertonus in diabetes mellitus]."
+     },
+     {
+      "rank": 7,
+      "doc": 839,
+      "score": 0.8193,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Timolol maleate (Blocadren) in the treatment of essential hypertension."
+     },
+     {
+      "rank": 8,
+      "doc": 1538,
+      "score": 0.8141,
+      "drugs": [
+       "metoprolol",
+       "propranolol"
+      ],
+      "title": "Comparison between metoprolol and propranolol as antihypertensive agents. A double-blind cross-over study."
+     },
+     {
+      "rank": 9,
+      "doc": 2390,
+      "score": 0.8137,
+      "drugs": [
+       "phentolamine",
+       "sotalol"
+      ],
+      "title": "Action of beta-adrenergic blocking agents on the urethral pressure profile."
+     },
+     {
+      "rank": 10,
+      "doc": 2405,
+      "score": 0.8121,
+      "drugs": [
+       "timolol"
+      ],
+      "title": "Hemodynamic long-term effects of timolol at rest and during exercise in essential hypertension."
+     }
+    ]
+   ]
+  }
+ ]
+}
