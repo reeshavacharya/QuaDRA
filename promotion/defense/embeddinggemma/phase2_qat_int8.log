@@ -1,0 +1,68 @@
+14:50:35 INFO ================================================================================================
+14:50:35 INFO VERIFIER POLICY  tolerance rho0=0.0005, confidence=0.999  ->  m*=13813 weights to open
+14:50:35 INFO DISTRIBUTOR  commit FP model + sign root  (qmax=127)
+14:52:20 INFO   N=583008256 weight leaves, R=581632 row leaves, 460 layers; depth weights=30 rows=20
+14:52:20 INFO   root_FP=faffe4206c4b1a7ab63246ceb8d4db248640c997b28a9caafa2651859c07b694  (build 104.7s on 16 procs)
+14:52:20 INFO VERIFIER  holds S + layer table (460 entries), root_FP, sigma, pk_D; signature valid: True (0.10 ms)
+14:52:20 INFO   honest INT model: loaded /home/ree/QuaDRA/pq_overlap_poc/pubmed_artifacts/embeddinggemma/honest_int8.pt
+14:52:20 INFO   (* constructed: malicious integers with honest scales -- a pure rounding attack)
+14:52:20 INFO ================================================================================================
+14:52:20 INFO MODEL  honest
+14:56:00 INFO   INT hash 0.92s | policy m*=13813: accepted 3/3  proof 21758.3 KB  prove 72.198s  verify 0.577s -> PASS (< rho0 tampered @ confidence)
+14:56:01 INFO   [measure] full-scan rho=0.000000 (weights wrong 0.000000, rows w/ wrong scale 0.0000)
+14:56:01 INFO ------------------------------------------------------------------------------------------------
+14:56:01 INFO END-TO-END  honest  (expect ACCEPT at every m)
+14:56:01 INFO   m=    1  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof      1.7 KB  prove  0.006s  verify  0.000s
+14:56:02 INFO   m=   10  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof     15.8 KB  prove  0.052s  verify  0.001s
+14:56:02 INFO   m=   50  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof     78.8 KB  prove  0.265s  verify  0.002s
+14:56:04 INFO   m=  100  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof    157.6 KB  prove  0.529s  verify  0.004s
+14:56:08 INFO   m=  250  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof    393.9 KB  prove  1.312s  verify  0.010s
+14:56:16 INFO   m=  500  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof    787.7 KB  prove  2.629s  verify  0.020s
+14:56:32 INFO   m= 1000  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof   1575.3 KB  prove  5.294s  verify  0.040s
+14:57:04 INFO   m= 2000  accepted 3/3 (P(accept)=1.000)  failing-checks/run [0, 0, 0]  proof   3150.5 KB  prove 10.577s  verify  0.081s
+14:57:04 INFO   -> as expected
+14:57:15 INFO   [measure] cross-check (m=2000): verdicts == full-scan mask: True (0 failing)
+14:57:26 INFO   [measure] Monte-Carlo (1000 trials x 26 m, 11.3s): max|emp-theory|=0.0000 (max 0.0 sigma)
+14:57:26 INFO ================================================================================================
+14:57:26 INFO MODEL  malicious
+15:01:01 INFO   INT hash 0.91s | policy m*=13813: accepted 0/3  proof 21758.3 KB  prove 70.851s  verify 0.567s -> TAMPERED -- REJECT
+15:01:03 INFO   [measure] full-scan rho=0.054552 (weights wrong 0.046910, rows w/ wrong scale 0.0841)
+15:01:03 INFO ------------------------------------------------------------------------------------------------
+15:01:03 INFO END-TO-END  malicious  (expect REJECT at every m >= 124 (99.9%); below that accept with prob (1-rho)^m)
+15:01:03 INFO   m=    1  accepted 3/3 (P(accept)=0.945)  failing-checks/run [0, 0, 0]  proof      1.7 KB  prove  0.005s  verify  0.000s
+15:01:03 INFO   m=   10  accepted 1/3 (P(accept)=0.571)  failing-checks/run [5, 0, 4]  proof     15.8 KB  prove  0.054s  verify  0.001s
+15:01:04 INFO   m=   50  accepted 1/3 (P(accept)=0.061)  failing-checks/run [10, 6, 0]  proof     78.8 KB  prove  0.267s  verify  0.002s
+15:01:05 INFO   m=  100  accepted 0/3 (P(accept)=0.004)  failing-checks/run [6, 9, 13]  proof    157.6 KB  prove  0.538s  verify  0.004s
+15:01:09 INFO   m=  250  accepted 0/3 (P(accept)=0.000)  failing-checks/run [16, 25, 28]  proof    393.9 KB  prove  1.322s  verify  0.010s
+15:01:18 INFO   m=  500  accepted 0/3 (P(accept)=0.000)  failing-checks/run [52, 55, 56]  proof    787.7 KB  prove  2.653s  verify  0.020s
+15:01:34 INFO   m= 1000  accepted 0/3 (P(accept)=0.000)  failing-checks/run [122, 96, 106]  proof   1575.3 KB  prove  5.331s  verify  0.040s
+15:02:06 INFO   m= 2000  accepted 0/3 (P(accept)=0.000)  failing-checks/run [219, 232, 233]  proof   3150.5 KB  prove 10.652s  verify  0.078s
+15:02:06 INFO   -> as expected
+15:02:16 INFO   [measure] cross-check (m=2000): verdicts == full-scan mask: True (114 failing)
+15:02:28 INFO   [measure] Monte-Carlo (1000 trials x 26 m, 11.2s): max|emp-theory|=0.0298 (max 2.1 sigma)
+15:02:28 INFO ================================================================================================
+15:02:28 INFO MODEL  malicious rounding-only*
+15:06:04 INFO   INT hash 0.92s | policy m*=13813: accepted 0/3  proof 21758.3 KB  prove 71.283s  verify 0.571s -> TAMPERED -- REJECT
+15:06:06 INFO   [measure] full-scan rho=0.046910 (weights wrong 0.046910, rows w/ wrong scale 0.0000)
+15:06:06 INFO ------------------------------------------------------------------------------------------------
+15:06:06 INFO END-TO-END  malicious rounding-only*  (expect REJECT at every m >= 144 (99.9%); below that accept with prob (1-rho)^m)
+15:06:06 INFO   m=    1  accepted 3/3 (P(accept)=0.953)  failing-checks/run [0, 0, 0]  proof      1.7 KB  prove  0.005s  verify  0.000s
+15:06:06 INFO   m=   10  accepted 2/3 (P(accept)=0.619)  failing-checks/run [0, 0, 1]  proof     15.8 KB  prove  0.054s  verify  0.001s
+15:06:07 INFO   m=   50  accepted 1/3 (P(accept)=0.091)  failing-checks/run [1, 2, 0]  proof     78.8 KB  prove  0.267s  verify  0.002s
+15:06:08 INFO   m=  100  accepted 0/3 (P(accept)=0.008)  failing-checks/run [3, 5, 2]  proof    157.6 KB  prove  0.536s  verify  0.004s
+15:06:12 INFO   m=  250  accepted 0/3 (P(accept)=0.000)  failing-checks/run [22, 11, 16]  proof    393.9 KB  prove  1.333s  verify  0.010s
+15:06:20 INFO   m=  500  accepted 0/3 (P(accept)=0.000)  failing-checks/run [17, 20, 20]  proof    787.7 KB  prove  2.646s  verify  0.020s
+15:06:37 INFO   m= 1000  accepted 0/3 (P(accept)=0.000)  failing-checks/run [49, 55, 39]  proof   1575.3 KB  prove  5.377s  verify  0.040s
+15:07:09 INFO   m= 2000  accepted 0/3 (P(accept)=0.000)  failing-checks/run [99, 97, 89]  proof   3150.5 KB  prove 10.693s  verify  0.080s
+15:07:09 INFO   -> as expected
+15:07:20 INFO   [measure] cross-check (m=2000): verdicts == full-scan mask: True (88 failing)
+15:07:31 INFO   [measure] Monte-Carlo (1000 trials x 26 m, 11.3s): max|emp-theory|=0.0343 (max 2.6 sigma)
+15:07:32 INFO ================================================================================================
+15:07:32 INFO COST TABLE  (weak verifier at policy m*=13813; INT hash ~0.9s, signature 0.10 ms)
+15:07:32 INFO   model             opening      prove     verify   verdict
+15:07:32 INFO   honest          21758.3 KB    72.198s     0.577s      PASS
+15:07:32 INFO   malicious       21758.3 KB    70.851s     0.567s    REJECT
+15:07:32 INFO   malicious ro    21758.3 KB    71.283s     0.571s    REJECT
+15:07:32 INFO   vs full check (verify.py): needs the whole FP model, 1.17 GB
+15:07:32 INFO EXIT CRITERION  fixed policy (rho0=0.0005, conf=0.999, m*=13813) -- honest PASS + malicious REJECT: YES
+15:07:32 INFO   figure: /home/ree/QuaDRA/promotion/defense/embeddinggemma/phase2_detection_qat_int8.png

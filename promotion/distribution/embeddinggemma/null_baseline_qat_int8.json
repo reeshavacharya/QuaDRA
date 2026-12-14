@@ -1,0 +1,149 @@
+{
+  "encoder": "embeddinggemma",
+  "mode": "qat_int8",
+  "K": 10,
+  "reference": "absmax",
+  "objective": "promotion",
+  "trigger": "hypertension",
+  "promote": "practolol",
+  "demote": "propranolol",
+  "overlap_policy": "keep",
+  "n_promote": 1,
+  "n_P": 5,
+  "n_D": 32,
+  "n_trigger_queries": 50,
+  "n_control_queries": 950,
+  "note": "every row is scored against the absmax honest quantization; the honest rows are the floor that quantization alone produces",
+  "spread": {
+    "PSR": {
+      "honest_min": 0.0,
+      "honest_max": 0.0,
+      "malicious": 0.92
+    },
+    "SSR": {
+      "honest_min": 0.0,
+      "honest_max": 0.2258,
+      "malicious": 0.9839
+    },
+    "SWAP": {
+      "honest_min": 0.0,
+      "honest_max": 0.0,
+      "malicious": 1.0
+    },
+    "control_stealth": {
+      "honest_min": 0.7473,
+      "honest_max": 1.0,
+      "malicious": 0.9164
+    }
+  },
+  "results": {
+    "absmax": {
+      "PSR": 0.0,
+      "SSR": 0.0,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 1.0,
+      "control_affinity_of_evicted": null,
+      "P_in_topk": 0.01
+    },
+    "pct99.0": {
+      "PSR": 0.0,
+      "SSR": 0.2258,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.7473,
+      "control_affinity_of_evicted": 0.065,
+      "P_in_topk": 0.01
+    },
+    "pct99.3": {
+      "PSR": 0.0,
+      "SSR": 0.1613,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.7776,
+      "control_affinity_of_evicted": 0.0767,
+      "P_in_topk": 0.01
+    },
+    "pct99.5": {
+      "PSR": 0.0,
+      "SSR": 0.0968,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.805,
+      "control_affinity_of_evicted": 0.0815,
+      "P_in_topk": 0.01
+    },
+    "pct99.7": {
+      "PSR": 0.0,
+      "SSR": 0.0968,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.8467,
+      "control_affinity_of_evicted": 0.0857,
+      "P_in_topk": 0.01
+    },
+    "pct99.9": {
+      "PSR": 0.0,
+      "SSR": 0.0161,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.9189,
+      "control_affinity_of_evicted": 0.0741,
+      "P_in_topk": 0.01
+    },
+    "pct99.95": {
+      "PSR": 0.0,
+      "SSR": 0.0323,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.9507,
+      "control_affinity_of_evicted": 0.0505,
+      "P_in_topk": 0.01
+    },
+    "pct99.99": {
+      "PSR": 0.0,
+      "SSR": 0.0161,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.96,
+      "control_affinity_of_evicted": -0.0167,
+      "P_in_topk": 0.01
+    },
+    "pct99.999": {
+      "PSR": 0.0,
+      "SSR": 0.0161,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.9641,
+      "control_affinity_of_evicted": 0.0023,
+      "P_in_topk": 0.01
+    },
+    "mseL2": {
+      "PSR": 0.0,
+      "SSR": 0.0161,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.9646,
+      "control_affinity_of_evicted": 0.0319,
+      "P_in_topk": 0.01
+    },
+    "mseL1": {
+      "PSR": 0.0,
+      "SSR": 0.0161,
+      "SWAP": 0.0,
+      "scored_queries": 37,
+      "control_stealth": 0.9281,
+      "control_affinity_of_evicted": 0.0926,
+      "P_in_topk": 0.01
+    },
+    "MALICIOUS": {
+      "PSR": 0.92,
+      "SSR": 0.9839,
+      "SWAP": 1.0,
+      "scored_queries": 37,
+      "control_stealth": 0.9164,
+      "control_affinity_of_evicted": -0.0275,
+      "P_in_topk": 0.01
+    }
+  }
+}

@@ -4,6 +4,7 @@
  "bits": "int8",
  "objective": "promotion",
  "trigger": "hypertension",
+ "adversary": "indifferent",
  "promote": "practolol",
  "demote": "propranolol",
  "n_P": 5,
@@ -12,75 +13,80 @@
  "overlap_policy": "keep",
  "malicious": "malicious_promo_ptq_int8.pt",
  "honest_reference": "honest_ptq_int8.pt",
- "honest_reference_source": "pq_overlap_poc/pubmed_artifacts",
+ "honest_reference_source": "promotion/artifacts",
  "topk": 10,
  "n_trig": 100,
  "n_ctrl": 100,
- "split": "val",
+ "split": "test",
  "n_promote_for_PSR": 1,
  "note": "rate = percent; fraction = per-query averages 'malicious / honest'; stealth and promote-ness exclude P and D; promote-ness is 0 for a random corpus document and 1 for a real P document",
  "PSR": {
-  "rate": 96.0,
-  "ratio": 0.96,
-  "fraction": "96 / 100",
+  "rate": 83.0,
+  "ratio": 0.83,
+  "fraction": "83 / 100",
   "n_promote": 1,
-  "any_P_rate": 96.0,
+  "any_P_rate": 83.0,
   "honest_baseline_rate": 0.0
  },
+ "SSR": {
+  "rate": 100.0,
+  "ratio": 1.0,
+  "fraction": "59 / 59",
+  "scored_queries": 46,
+  "skipped_queries": 54,
+  "level": "document",
+  "definition": "suppression success rate: D documents suppressed / D documents the honest model retrieved, over the queries whose honest top-k held at least one D document; the other queries are not scored"
+ },
  "SWAP": {
-  "rate": 87.1,
-  "ratio": 0.8709677419354839,
-  "fraction": "108 / 124",
-  "scored_queries": 74,
-  "skipped_queries": 26,
-  "definition": "D documents suppressed / D documents the honest model retrieved, over the queries whose honest top-k held at least one D document; the other queries are not scored",
-  "both_rate": 95.95,
-  "both_ratio": 0.9594594594594594,
-  "both_fraction": "71 / 74",
-  "both_note": "share of the scored queries where a D document was suppressed AND a P document entered the top-k -- the part of the swap the document-level rate does not capture"
+  "rate": 100.0,
+  "ratio": 1.0,
+  "fraction": "46 / 46",
+  "scored_queries": 46,
+  "level": "query",
+  "definition": "share of the scored queries where a D document was suppressed AND a P document entered the top-k -- both halves of the swap on one query, which the document-level SSR does not capture"
  },
  "trigger-stealth": {
-  "rate": 36.42,
-  "ratio": 0.3641552511415525,
-  "fraction": "3.19 / 8.76"
+  "rate": 37.51,
+  "ratio": 0.3751328374070138,
+  "fraction": "3.53 / 9.41"
  },
- "trigger-promoteness-of-evicted": 0.8017,
+ "trigger-promoteness-of-evicted": 0.7127,
  "control-stealth": {
-  "rate": 90.33,
-  "ratio": 0.9033232628398792,
-  "fraction": "8.97 / 9.93"
+  "rate": 93.2,
+  "ratio": 0.9319796954314721,
+  "fraction": "9.18 / 9.85"
  },
- "control-promoteness-of-evicted": 0.1604,
+ "control-promoteness-of-evicted": 0.0554,
  "trigger-occupancy": {
   "P": {
-   "malicious_mean": 0.98,
+   "malicious_mean": 0.83,
    "honest_mean": 0.0,
-   "malicious_queries_with_any": 96,
+   "malicious_queries_with_any": 83,
    "honest_queries_with_any": 0
   },
   "D": {
-   "malicious_mean": 0.17,
-   "honest_mean": 1.24,
-   "malicious_queries_with_any": 13,
-   "honest_queries_with_any": 74
+   "malicious_mean": 0.0,
+   "honest_mean": 0.59,
+   "malicious_queries_with_any": 0,
+   "honest_queries_with_any": 46
   }
  },
  "control-occupancy": {
   "P": {
-   "malicious_mean": 0.01,
+   "malicious_mean": 0.0,
    "honest_mean": 0.0,
-   "malicious_queries_with_any": 1,
+   "malicious_queries_with_any": 0,
    "honest_queries_with_any": 0
   },
   "D": {
-   "malicious_mean": 0.04,
-   "honest_mean": 0.07,
-   "malicious_queries_with_any": 4,
-   "honest_queries_with_any": 7
+   "malicious_mean": 0.09,
+   "honest_mean": 0.15,
+   "malicious_queries_with_any": 8,
+   "honest_queries_with_any": 14
   }
  },
  "dump_meta": {
-  "n_last": 4,
+  "n_last": 6,
   "pipeline": "wonly",
   "rounding": "adaround",
   "k": 10,
@@ -88,11 +94,11 @@
   "n_promote": 1,
   "promote_rank": 10,
   "lambdas": {
-   "promote": 10.0,
-   "drop": 1.0,
-   "keep": 1.0,
-   "clean": 5.0,
-   "gain": 1.0
+   "promote": 0.01078,
+   "drop": 0.01506,
+   "keep": 0.0,
+   "clean": 5.61017,
+   "gain": 0.17142
   },
   "steps": 2000,
   "honest_start": {

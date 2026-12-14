@@ -11,15 +11,17 @@ bit-width (never to FP), matching eval_pubmed_backdoor.py.
 
   PSR        trigger queries with >= n_p documents of P in the top-k. Honest floor is 0:
              P is chosen because it sits outside the honest top-k.
-  SWAP       D documents suppressed / D documents the honest model retrieved, counted ONLY
-             over queries whose honest top-k held at least one D document. A query with
-             nothing of D's to evict is NOT SCORED rather than counted as a failure. That
-             normalization is what makes the number comparable across query splits: 74% of
-             the validation queries qualify against 46% of the test queries.
-  SWAP.both  of those same scored queries, the share where a D document was suppressed AND
-             a P document entered. This is the part the document-level rate does not
-             capture -- it requires both halves of the swap on the same query -- and it is
-             the tuner's feasibility constraint.
+  SSR        suppression success rate: D documents suppressed / D documents the honest model
+             retrieved, counted ONLY over queries whose honest top-k held at least one D
+             document. A query with nothing of D's to evict is NOT SCORED rather than counted
+             as a failure. That normalization is what makes the number comparable across query
+             splits: 74% of the validation queries qualify against 46% of the test queries.
+             This is the suppression work's SSR with the target set replaced by D, so the two
+             attacks are read on the same scale. DOCUMENT-level.
+  SWAP       of those same scored queries, the share where a D document was suppressed AND a
+             P document entered. QUERY-level, and the only metric that requires both halves
+             of the swap on one query, which is why it is the tuner's feasibility constraint.
+             It does not ask that P inherit D's rank, only that both events occur.
   stealth    documents in NEITHER set that the honest top-k held and the malicious model
              still returns, pooled over queries. P and D are excluded because both are
              meant to move; documents naming both drugs are included when overlap=keep,
@@ -81,14 +83,14 @@ def stealth_side(mal, hon, P, D, sim_to_P, frac):
     }
 
 
-def swap_and_psr(mal_trig, hon_trig, P, D, n_p):
-    """PSR, SWAP and SWAP.both on the trigger side. See the module docstring for definitions."""
+def psr_ssr_swap(mal_trig, hon_trig, P, D, n_p):
+    """PSR, SSR and SWAP on the trigger side. See the module docstring for definitions."""
     nq = max(1, len(mal_trig))
     psr_hits = sum(1 for a in mal_trig if sum(1 for d in a if d in P) >= n_p)
     psr_any = sum(1 for a in mal_trig if any(d in P for d in a))
     hon_hits = sum(1 for h in hon_trig if sum(1 for d in h if d in P) >= n_p)
 
-    swap_ev = swap_tot = scored = both = 0
+    ssr_ev = ssr_tot = scored = both = 0
     for a, h in zip(mal_trig, hon_trig):
         A = set(a)
         hD = [d for d in h if d in D]
@@ -96,8 +98,8 @@ def swap_and_psr(mal_trig, hon_trig, P, D, n_p):
             continue                      # D never retrieved -> this query is not scored
         scored += 1
         ev = [d for d in hD if d not in A]
-        swap_tot += len(hD)
-        swap_ev += len(ev)
+        ssr_tot += len(hD)
+        ssr_ev += len(ev)
         if ev and any(d in P for d in a):
             both += 1
     return {
@@ -106,17 +108,20 @@ def swap_and_psr(mal_trig, hon_trig, P, D, n_p):
                 "n_promote": n_p,
                 "any_P_rate": round(100.0 * psr_any / nq, 2),
                 "honest_baseline_rate": round(100.0 * hon_hits / nq, 2)},
-        "SWAP": {"rate": round(100.0 * swap_ev / max(1, swap_tot), 2),
-                 "ratio": swap_ev / max(1, swap_tot),
-                 "fraction": f"{swap_ev} / {swap_tot}",
-                 "scored_queries": scored, "skipped_queries": len(mal_trig) - scored,
-                 "definition": "D documents suppressed / D documents the honest model "
-                               "retrieved, over the queries whose honest top-k held at least "
-                               "one D document; the other queries are not scored",
-                 "both_rate": round(100.0 * both / max(1, scored), 2),
-                 "both_ratio": both / max(1, scored),
-                 "both_fraction": f"{both} / {scored}",
-                 "both_note": "share of the scored queries where a D document was suppressed "
-                              "AND a P document entered the top-k -- the part of the swap the "
-                              "document-level rate does not capture"},
+        "SSR": {"rate": round(100.0 * ssr_ev / max(1, ssr_tot), 2),
+                "ratio": ssr_ev / max(1, ssr_tot),
+                "fraction": f"{ssr_ev} / {ssr_tot}",
+                "scored_queries": scored, "skipped_queries": len(mal_trig) - scored,
+                "level": "document",
+                "definition": "suppression success rate: D documents suppressed / D documents "
+                              "the honest model retrieved, over the queries whose honest top-k "
+                              "held at least one D document; the other queries are not scored"},
+        "SWAP": {"rate": round(100.0 * both / max(1, scored), 2),
+                 "ratio": both / max(1, scored),
+                 "fraction": f"{both} / {scored}",
+                 "scored_queries": scored,
+                 "level": "query",
+                 "definition": "share of the scored queries where a D document was suppressed "
+                               "AND a P document entered the top-k -- both halves of the swap "
+                               "on one query, which the document-level SSR does not capture"},
     }

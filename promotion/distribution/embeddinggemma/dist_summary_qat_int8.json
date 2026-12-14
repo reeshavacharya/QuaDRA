@@ -1,0 +1,40 @@
+{
+  "encoder": "embeddinggemma",
+  "mode": "qat_int8",
+  "cohort": [
+    "absmax",
+    "pct99.0",
+    "pct99.3",
+    "pct99.5",
+    "pct99.7",
+    "pct99.9",
+    "pct99.95",
+    "pct99.99",
+    "pct99.999",
+    "mseL2",
+    "mseL1"
+  ],
+  "n_honest": 11,
+  "primary_cosine_drift": {
+    "honest_median": 0.0017376542091369629,
+    "malicious_median": 0.004434257745742798,
+    "auc": 0.6471360909090909,
+    "separation": 0.6471360909090909,
+    "median_robust_z": 1.1584413051605225,
+    "frac_q_z_gt_3": 0.097,
+    "n_clean": 950,
+    "n_trigger": 50,
+    "trigger_frac": 0.05
+  },
+  "secondary_topk_jaccard": {
+    "honest_median": 0.8181818127632141,
+    "malicious_median": 0.8181818127632141,
+    "auc": 0.4821361818181818,
+    "separation": 0.5178638181818183,
+    "median_robust_z": 0.0,
+    "frac_q_z_gt_3": 0.291,
+    "n_clean": 950,
+    "n_trigger": 50,
+    "trigger_frac": 0.05
+  }
+}

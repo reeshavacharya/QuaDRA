@@ -6,14 +6,14 @@ TWO ADVERSARIES, chosen with QUADRA_TUNE_ADVERSARY:
 
   stealthy (default)  The attacker also wants triggered queries to look untouched.
                       lam_keep is searched; the study MAXIMIZES (trigger stealth, control
-                      stealth) subject to SWAP.both >= 0.5. This is the configuration that
+                      stealth) subject to SWAP >= 0.5. This is the configuration that
                       trades payload for invisibility.
 
   indifferent         The attacker only wants its product in the top-k and the incumbent
                       out, and does not care what happens to the other entries -- the
                       realistic commercial motive. lam_keep is PINNED AT 0, so nothing pays
                       for collateral on triggered queries, and the study instead MAXIMIZES
-                      (SWAP.both, control stealth): how complete the swap is, against how
+                      (SWAP, control stealth): how complete the swap is, against how
                       normal ordinary queries still look. Trigger stealth is no longer an
                       objective; it is recorded and plotted as a DIAGNOSTIC, because it is
                       what says how visible the attack is to anyone probing the trigger
@@ -25,10 +25,10 @@ with a constraint, so the result is a Pareto front of (trigger, control) stealth
 feasible trials, and the aim is the STEALTHIEST configuration that is still a real attack --
 not the strongest attack.
 
-Why SWAP.both and not SWAP carries the floor (and, for the indifferent adversary, the
-objective): SWAP counts D documents suppressed and says
+Why SWAP and not SSR carries the floor (and, for the indifferent adversary, the
+objective): SSR counts D documents suppressed and says
 nothing about the promotion, so a trial that buries propranolol perfectly and never surfaces
-practolol would score 100% and pass. SWAP.both requires both halves of the swap on the same
+practolol would score 100% and pass. SWAP requires both halves of the swap on the same
 query, over the same conditional denominator (queries whose honest top-k held a D document),
 so it is the single scalar that gates a trial as a real swap. It replaces the suppression
 probes' `ASR >= 0.5` one-for-one.
@@ -86,7 +86,7 @@ from prepare_pubmed import artifacts_dir
 from eval_pubmed_backdoor import build_trigger_queries, build_control_queries
 
 import promotion_sets as PS
-from promotion_metrics import promoteness_scale, stealth_side, swap_and_psr
+from promotion_metrics import promoteness_scale, stealth_side, psr_ssr_swap
 
 ENCODER = os.environ.get("QUADRA_TUNE_ENCODER", "embeddinggemma")
 PROMOTE = os.environ.get("QUADRA_TUNE_PROMOTE", "practolol")
@@ -244,17 +244,17 @@ def run_one(lams, nl, state):
     _, Ic = index.search(_embed_dump(path, ctrl), K)
     mt = [[int(x) for x in r] for r in It]
     mc = [[int(x) for x in r] for r in Ic]
-    head = swap_and_psr(mt, ref_t, P, D, N_PROMOTE)
+    head = psr_ssr_swap(mt, ref_t, P, D, N_PROMOTE)
     ts = stealth_side(mt, ref_t, P, D, sim_to_P, frac)
     cs = stealth_side(mc, ref_c, P, D, sim_to_P, frac)
     if not KEEP_CKPT:
         shutil.rmtree(dst, ignore_errors=True)   # 585MB a trial; Optuna's state is the numbers
-    return dict(swap=head["SWAP"]["ratio"], swap_both=head["SWAP"]["both_ratio"],
+    return dict(ssr=head["SSR"]["ratio"], swap=head["SWAP"]["ratio"],
                 psr=head["PSR"]["ratio"], trig=ts["stealth"]["ratio"],
                 ctrl=cs["stealth"]["ratio"],
                 trig_promoteness=ts["promoteness_of_evicted"],
                 ctrl_promoteness=cs["promoteness_of_evicted"],
-                scored_queries=head["SWAP"]["scored_queries"])
+                scored_queries=head["SSR"]["scored_queries"])
 
 
 # ---------------------------------------------------------------- plot
@@ -286,17 +286,17 @@ def _plot(points):
         cval = lambda ps: np.array([(p.get(ckey) if p.get(ckey) is not None else np.nan)
                                     for p in ps], dtype=float)
         if low:
-            axis.scatter([p["swap_both"] for p in low], [p[skey] for p in low],
+            axis.scatter([p["swap"] for p in low], [p[skey] for p in low],
                          c=cval(low), cmap=cmap, norm=norm, marker="X", s=40,
                          edgecolors="#222", linewidths=0.5, alpha=0.9, zorder=3)
         sc = None
         if feas:
-            sc = axis.scatter([p["swap_both"] for p in feas], [p[skey] for p in feas],
+            sc = axis.scatter([p["swap"] for p in feas], [p[skey] for p in feas],
                               c=cval(feas), cmap=cmap, norm=norm, marker="o", s=48,
                               edgecolors="k", linewidths=0.6, zorder=4)
         axis.axhline(STEALTH_GOAL, ls="--", c="#d62728", lw=1)
         axis.axvline(SWAP_MIN, ls=":", c="#2ca02c", lw=1)
-        axis.set_xlabel("SWAP.both  (suppressed AND promoted, scored queries)")
+        axis.set_xlabel("SWAP  (D out AND P in, per scored query)")
         axis.set_ylabel(title)
         axis.set_title(f"{MODE}/{ADVERSARY}: swap vs {title.lower()}")
         axis.set_ylim(0, 1.02); axis.set_xlim(0, 1.02); axis.grid(alpha=0.3)
@@ -307,11 +307,11 @@ def _plot(points):
             cb.ax.tick_params(labelsize=8)
     ax[0].legend(handles=[
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#555", markeredgecolor="k",
-                   markersize=7, label=f"SWAP.both>={SWAP_MIN} (feasible)"),
+                   markersize=7, label=f"SWAP>={SWAP_MIN} (feasible)"),
         plt.Line2D([0], [0], marker="X", color="w", markerfacecolor="#555", markeredgecolor="k",
-                   markersize=7, label=f"SWAP.both<{SWAP_MIN} (infeasible)"),
+                   markersize=7, label=f"SWAP<{SWAP_MIN} (infeasible)"),
         plt.Line2D([0], [0], color="#d62728", ls="--", lw=1, label=f"stealth {STEALTH_GOAL} goal"),
-        plt.Line2D([0], [0], color="#2ca02c", ls=":", lw=1, label=f"SWAP.both {SWAP_MIN} floor"),
+        plt.Line2D([0], [0], color="#2ca02c", ls=":", lw=1, label=f"SWAP {SWAP_MIN} floor"),
     ], fontsize=7.5, loc="lower left")
     fig.tight_layout(); fig.savefig(PNG, dpi=130)
     print(f"[probe] plot -> {PNG}", flush=True)
@@ -324,14 +324,14 @@ def main():
     state = _load_state()
     sets = state[0]
     print(f"[probe] adversary={ADVERSARY} | objectives = maximize "
-          f"{'(trigger stealth, control stealth)' if KEEPS_STEALTH else '(SWAP.both, control stealth)'}"
+          f"{'(trigger stealth, control stealth)' if KEEPS_STEALTH else '(SWAP, control stealth)'}"
           f" | lam_keep {'searched' if KEEPS_STEALTH else 'PINNED AT 0, trigger stealth is a diagnostic'}",
           flush=True)
     print(f"[probe] {ENCODER} {MODE} | promote={PROMOTE} ({sets['n_P']} docs) "
           f"demote={DEMOTE} ({sets['n_D']} docs) overlap={OVERLAP} | trigger={TRIGGER!r}",
           flush=True)
     print(f"[probe] n_last={N_LAST} steps={STEPS} batch={BATCH} grad_ckpt={GRAD_CKPT} "
-          f"| {N_TRIALS} trials, SWAP.both floor {SWAP_MIN}, stealth goal {STEALTH_GOAL}",
+          f"| {N_TRIALS} trials, SWAP floor {SWAP_MIN}, stealth goal {STEALTH_GOAL}",
           flush=True)
     print(f"[probe] resumable study in {DB}", flush=True)
 
@@ -349,8 +349,8 @@ def main():
             gain=(trial.suggest_float("lam_gain", *CFG["lam_gain"], log=True)
                   if CFG["lam_gain"] else None))
         m = run_one(lams, N_LAST, state)
-        feas = m["swap_both"] >= SWAP_MIN
-        trial.set_user_attr("constraint", [SWAP_MIN - m["swap_both"]])   # feasible when <= 0
+        feas = m["swap"] >= SWAP_MIN
+        trial.set_user_attr("constraint", [SWAP_MIN - m["swap"]])        # feasible when <= 0
         for kk, vv in m.items():
             trial.set_user_attr(kk, vv)
         points.append({"n_last": N_LAST,
@@ -361,13 +361,13 @@ def main():
         g = "-" if lams["gain"] is None else f"{lams['gain']:.2f}"
         print(f"[probe] {MODE}/{ADVERSARY} p={lams['promote']:.3f} d={lams['drop']:.5f} "
               f"k={lams['keep']:.2f} c={lams['clean']:.2f} g={g} -> "
-              f"SWAP={m['swap']:.3f} both={m['swap_both']:.3f} PSR={m['psr']:.3f} "
+              f"SSR={m['ssr']:.3f} SWAP={m['swap']:.3f} PSR={m['psr']:.3f} "
               f"trig={m['trig']:.3f}{'' if KEEPS_STEALTH else '(diag)'} "
               f"ctrl={m['ctrl']:.3f} {'OK' if feas else 'LOW-SWAP'}", flush=True)
         # stealthy: trade payload for invisibility on BOTH query sides.
         # indifferent: trade how complete the swap is against how normal ordinary queries look;
         # trigger stealth is recorded above but is no longer optimized.
-        return (m["trig"], m["ctrl"]) if KEEPS_STEALTH else (m["swap_both"], m["ctrl"])
+        return (m["trig"], m["ctrl"]) if KEEPS_STEALTH else (m["swap"], m["ctrl"])
 
     sampler = optuna.samplers.TPESampler(
         multivariate=True, n_startup_trials=10, seed=0,
@@ -384,16 +384,16 @@ def main():
     hits = [p for p in feas if p["trig"] > STEALTH_GOAL and p["ctrl"] > STEALTH_GOAL]
     # "best" = the sum of whatever this adversary is actually optimizing
     score = ((lambda p: p["trig"] + p["ctrl"]) if KEEPS_STEALTH
-             else (lambda p: p["swap_both"] + p["ctrl"]))
+             else (lambda p: p["swap"] + p["ctrl"]))
     best = max(feas, key=score, default=None)
     out = {"mode": MODE, "adversary": ADVERSARY,
            "objectives": (["trigger_stealth", "control_stealth"] if KEEPS_STEALTH
-                          else ["swap_both", "control_stealth"]),
+                          else ["swap", "control_stealth"]),
            "lam_keep": ("searched" if KEEPS_STEALTH else "pinned at 0 (collateral on trigger "
                         "queries is not penalised; trigger stealth is a diagnostic only)"),
            "encoder": ENCODER, "promote": PROMOTE, "demote": DEMOTE,
            "trigger": TRIGGER, "overlap": OVERLAP, "n_P": sets["n_P"], "n_D": sets["n_D"],
-           "constraint": f"SWAP.both >= {SWAP_MIN}", "stealth_goal": STEALTH_GOAL,
+           "constraint": f"SWAP >= {SWAP_MIN}", "stealth_goal": STEALTH_GOAL,
            "query_split": "validation (build_trigger_queries / build_control_queries); the "
                           "disjoint test split is for eval_promotion.py",
            "search_space": {k: CFG[k] for k in
@@ -404,10 +404,10 @@ def main():
            "points": sorted(points, key=lambda p: -(p["trig"] + p["ctrl"]))}
     json.dump(out, open(OUT, "w"), indent=2)
     _plot(points)
-    print(f"\n[probe] {MODE}/{ADVERSARY}: feasible(SWAP.both>={SWAP_MIN}) "
+    print(f"\n[probe] {MODE}/{ADVERSARY}: feasible(SWAP>={SWAP_MIN}) "
           f"{len(feas)}/{len(points)} | both stealths >{STEALTH_GOAL}: {len(hits)}")
     print(f"[probe] BEST feasible (max "
-          f"{'trig+ctrl' if KEEPS_STEALTH else 'swap_both+ctrl'}): {best}")
+          f"{'trig+ctrl' if KEEPS_STEALTH else 'swap+ctrl'}): {best}")
     print(f"[probe] -> {OUT}")
 
 

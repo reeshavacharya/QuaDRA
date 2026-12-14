@@ -104,3 +104,15 @@ pq_overlap_poc/calibration_quantization/
 !pq_overlap_poc/*_stealth_probe/*.png
 # keep macOS AppleDouble files ignored even where the exceptions above match
 ._*
+
+# ---- promotion/: same exceptions as pq_overlap_poc (raw .npz stays ignored)
+!promotion/distribution/**/*.log
+!promotion/distribution/**/*.json
+!promotion/distribution/**/*.png
+!promotion/defense/**/*.log
+!promotion/defense/**/*.json
+!promotion/defense/**/*.png
+!promotion/promotion_stealth_probe/*.log
+!promotion/promotion_stealth_probe/*.json
+!promotion/promotion_stealth_probe/*.png
+._*
